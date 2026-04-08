@@ -1,8 +1,30 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Container, Row, Col, Card, Button } from "react-bootstrap";
 import {List} from "../ProductsList/List";
 import { Templist } from "../ProductsList/Templist";  
-const Home = () => {
+
+const Home = ({cartItems,setCartItems}) => {
+
+const addToCart = (item) => {
+
+  if (!Array.isArray(cartItems)) {
+    setCartItems([]);
+    return;
+  }
+
+  const exist = cartItems.find((p) => p.id === item.id);
+
+  if (exist) {
+    const updated = cartItems.map((p) =>
+      p.id === item.id ? { ...p, qty: (p.qty || 1) + 1 } : p
+    );
+    setCartItems(updated);
+  } else {
+    setCartItems([...cartItems, { ...item, qty: 1 }]);
+  }
+    alert(item.name + " added to cart");
+};
 
   return (
     <div>
@@ -43,7 +65,7 @@ const Home = () => {
                 <Card.Body className="text-center">
                   <Card.Title>{item.name}</Card.Title>
                   <Card.Text>{item.price}</Card.Text>
-                  <Button variant="success">Add to Cart</Button>
+                   <Button  variant="success"  onClick={() => {    console.log("Clicked:", item);    addToCart(item);  }}>Add to Cart</Button>
                 </Card.Body>
               </Card>
             </Col>
@@ -55,7 +77,9 @@ const Home = () => {
       {/* 🔷 Call To Action */}
       <div className="bg-dark text-white text-center p-4 mt-5">
         <h4>Start shopping now and save time!</h4>
-        <Button variant="success">Explore Products</Button>
+        <Link to="/products">
+          <Button variant="success">Explore Products</Button>
+        </Link>
       </div>
 
     </div>
